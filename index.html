@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manoj Kumar - Software Developer & AI Enthusiast</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* .gradient-bg removed: using geometric-bg for hero and contact gradients */
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .skill-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .skill-icon:hover {
+            transform: scale(1.1);
+            color: #667eea;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #667eea;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .typing-animation {
+            border-right: 2px solid #667eea;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: transparent; }
+            51%, 100% { border-color: #667eea; }
+        }
+        
+        .project-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+        }
+        
+        /* .hero-pattern removed: decorative pattern replaced by geometric-bg shapes */
+
+        /* New Hero Styles */
+        .geometric-bg {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            position: relative;
+        }
+
+        .geometric-shape {
+            position: absolute;
+            opacity: 0.1;
+        }
+
+        .shape-1 {
+            top: 10%;
+            left: 10%;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+            border-radius: 20px;
+            animation: rotate 20s linear infinite;
+        }
+
+        .shape-2 {
+            top: 20%;
+            right: 15%;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #06b6d4, #3b82f6);
+            border-radius: 50%;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .shape-3 {
+            bottom: 20%;
+            left: 20%;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #8b5cf6, #ec4899);
+            transform: rotate(45deg);
+            animation: pulse 10s ease-in-out infinite;
+        }
+
+        .shape-4 {
+            bottom: 30%;
+            right: 10%;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, #10b981, #06b6d4);
+            border-radius: 30px;
+            animation: rotate 25s linear infinite reverse;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: rotate(45deg) scale(1); }
+            50% { transform: rotate(45deg) scale(1.2); }
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .code-block {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .terminal-header {
+            background: rgba(30, 41, 59, 0.9);
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #ef4444; }
+        .dot-yellow { background: #f59e0b; }
+        .dot-green { background: #10b981; }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: 2px solid #3b82f6;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #3b82f6; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hover-glow:hover {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+<div class="text-3xl font-extrabold bg-gradient-to-r from-purple-500 via-pink-500 to-fuchsia-500 bg-clip-text text-transparent drop-shadow-lg">
+  Manoj Kumar
+</div>
+
+
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-600 hover:text-gray-900">Home</a>
+                    <a href="#about" class="nav-link text-gray-600 hover:text-gray-900">About</a>
+                    <a href="#skills" class="nav-link text-gray-600 hover:text-gray-900">Skills</a>
+                    <a href="#projects" class="nav-link text-gray-600 hover:text-gray-900">Projects</a>
+                    <a href="#experience" class="nav-link text-gray-600 hover:text-gray-900">Experience</a>
+                    <a href="#contact" class="nav-link text-gray-600 hover:text-gray-900">Contact</a>
+                </div>
+                <button class="md:hidden text-gray-600" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#home" class="block py-2 text-gray-600 hover:text-gray-900">Home</a>
+                <a href="#about" class="block py-2 text-gray-600 hover:text-gray-900">About</a>
+                <a href="#skills" class="block py-2 text-gray-600 hover:text-gray-900">Skills</a>
+                <a href="#projects" class="block py-2 text-gray-600 hover:text-gray-900">Projects</a>
+                <a href="#experience" class="block py-2 text-gray-600 hover:text-gray-900">Experience</a>
+                <a href="#contact" class="block py-2 text-gray-600 hover:text-gray-900">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen geometric-bg flex items-center justify-center relative overflow-hidden">
+        <!-- Animated Geometric Shapes -->
+        <div class="geometric-shape shape-1"></div>
+        <div class="geometric-shape shape-2"></div>
+        <div class="geometric-shape shape-3"></div>
+        <div class="geometric-shape shape-4"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="text-left">
+                    <div class="mb-6">
+                        <span class="inline-block px-4 py-2 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium mb-4">
+                            👋 Welcome to my portfolio
+                        </span>
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+                        I'm <span class="text-gradient">Manoj</span><br>
+                        <span class="text-gradient">Kumar</span>
+                    </h1>
+                    
+                    <div class="text-2xl lg:text-3xl text-gray-300 mb-8 h-12 flex items-center">
+                        <span id="role-text" class="typewriter font-mono"></span>
+                    </div>
+                    
+                    <p class="text-lg text-gray-400 mb-10 leading-relaxed max-w-lg">
+                        Crafting digital experiences with clean code and innovative solutions. 
+                        Passionate about AI, web development, and creating technology that makes a difference.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                        <button onclick="scrollToSection('projects')" class="group bg-gradient-to-r from-blue-500 to-purple-600 text-white px-8 py-4 rounded-lg font-semibold hover:from-blue-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 hover-glow">
+                            <span class="flex items-center justify-center">
+                                View Projects
+                                <i class="fas fa-rocket ml-2 group-hover:translate-x-1 transition-transform"></i>
+                            </span>
+                        </button>
+                        <!-- Use a real anchor to the CV for progressive enhancement -->
+                        <a href="cv/Manoj_Kumar_resume.pdf" download class="group glass-card text-white px-8 py-4 rounded-lg font-semibold hover:bg-white/20 transition-all duration-300">
+                            <span class="flex items-center justify-center">
+                                <i class="fas fa-download mr-2 group-hover:scale-110 transition-transform"></i>
+                                Download CV
+                            </span>
+                        </a>
+                    </div>
+                    
+        
+            
+                </div>
+                
+                <!-- Right Content - Code Terminal -->
+                <div class="lg:block">
+                    <div class="code-block rounded-xl overflow-hidden shadow-2xl">
+                        <!-- Terminal Header -->
+                        <div class="terminal-header px-4 py-3 flex items-center space-x-2">
+                            <div class="dot dot-red"></div>
+                            <div class="dot dot-yellow"></div>
+                            <div class="dot dot-green"></div>
+                            <span class="text-gray-400 text-sm ml-4">~/portfolio</span>
+                        </div>
+                        
+                        <!-- Terminal Content -->
+                        <div class="p-6 font-mono text-sm">
+                            <div class="text-green-400 mb-2">$ whoami</div>
+                            <div class="text-gray-300 mb-4">manoj-kumar</div>
+                            
+                            <div class="text-green-400 mb-2">$ cat skills.json</div>
+                            <div class="text-gray-300 mb-4">
+                                <div class="text-blue-400">{</div>
+                                <div class="ml-4 text-yellow-400">"languages"<span class="text-white">:</span> <span class="text-green-300">["JavaScript", "Python", "Java"]</span>,</div>
+                                <div class="ml-4 text-yellow-400">"frameworks"<span class="text-white">:</span> <span class="text-green-300">["React", "Node.js", "Django"]</span>,</div>
+                                <div class="ml-4 text-yellow-400">"interests"<span class="text-white">:</span> <span class="text-green-300">["AI/ML", "Web Dev", "Innovation"]</span></div>
+                                <div class="text-blue-400">}</div>
+                            </div>
+                            
+                            <div class="text-green-400 mb-2">$ npm run build-future</div>
+                            <div class="text-gray-300 mb-2">
+                                <span class="text-blue-400">✓</span> Compiling dreams into reality...
+                            </div>
+                            <div class="text-gray-300 mb-2">
+                                <span class="text-blue-400">✓</span> Optimizing for innovation...
+                            </div>
+                            <div class="text-gray-300 mb-4">
+                                <span class="text-green-400">✓</span> Build successful! Ready to change the world.
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <span class="text-green-400">$ </span>
+                                <span id="terminal-cursor" class="text-white ml-2 animate-pulse">_</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                    
+            </div>
+        </div>
+        
+      
+    </section>
+
+    <!-- HSC was moved into the Education section -->
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">About Me</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <div class="w-64 h-64 mx-auto bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center">
+                        <i class="fas fa-code text-6xl text-white"></i>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <p class="text-lg text-gray-600 leading-relaxed mb-6">
+                        Entry-level AI & Full Stack Developer skilled in Machine Learning, Deep Learning, React.js, Java, SQL, and Data Analytics. Passionate about building intelligent, data-driven, and scalable applications, optimizing workflows, and collaborating with teams to deliver innovative solutions that enhance decision-making and user experience.
+                    </p>
+                   
+                    <div class="flex flex-wrap gap-4">
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">Machine Learning</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">Deep Learning</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">React.js</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">SQL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">Skills & Technologies</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Frontend -->
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-laptop-code text-3xl text-blue-600 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">Frontend</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="fab fa-html5 skill-icon text-orange-500 mr-3"></i>
+                            <span class="text-gray-600">HTML</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fab fa-css3-alt skill-icon text-blue-500 mr-3"></i>
+                            <span class="text-gray-600">CSS</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fab fa-js-square skill-icon text-yellow-500 mr-3"></i>
+                            <span class="text-gray-600">JavaScript</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fab fa-react skill-icon text-cyan-500 mr-3"></i>
+                            <span class="text-gray-600">React</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-arrow-right skill-icon text-gray-700 mr-3"></i>
+                            <span class="text-gray-600">Next.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend -->
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-server text-3xl text-green-600 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">Backend</h3>
+                    </div>
+                        <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="fab fa-node-js skill-icon text-green-500 mr-3"></i>
+                            <span class="text-gray-600">Node.js</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-code skill-icon text-gray-700 mr-3"></i>
+                            <span class="text-gray-600">Express.js</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-database skill-icon text-indigo-500 mr-3"></i>
+                            <span class="text-gray-600">Python</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fab fa-java skill-icon text-red-500 mr-3"></i>
+                            <span class="text-gray-600">Java</span>
+                        </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-robot skill-icon text-teal-500 mr-3"></i>
+                                <span class="text-gray-600">Machine Learning</span>
+                            </div>
+                    </div>
+                </div>
+
+                <!-- Database -->
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-database text-3xl text-purple-600 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">Database</h3>
+                    </div>
+                        <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="fas fa-leaf skill-icon text-green-600 mr-3"></i>
+                            <span class="text-gray-600">MongoDB</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-fire skill-icon text-orange-500 mr-3"></i>
+                            <span class="text-gray-600">Firebase</span>
+                        </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-table skill-icon text-gray-700 mr-3"></i>
+                                <span class="text-gray-600">SQL</span>
+                            </div>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-tools text-3xl text-red-600 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">Tools</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="fab fa-git-alt skill-icon text-orange-600 mr-3"></i>
+                            <span class="text-gray-600">Git</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-code skill-icon text-blue-600 mr-3"></i>
+                            <span class="text-gray-600">VS Code</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-rocket skill-icon text-orange-500 mr-3"></i>
+                            <span class="text-gray-600">Postman</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-brain skill-icon text-purple-500 mr-3"></i>
+                            <span class="text-gray-600">YOLOv8</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fab fa-figma skill-icon text-purple-500 mr-3"></i>
+                            <span class="text-gray-600">Figma</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-robot skill-icon text-blue-500 mr-3"></i>
+                            <span class="text-gray-600">Flowise AI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">Featured Projects</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Medical Waste Object Detection -->
+                <div class="project-card p-6 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="mb-4">
+                        <i class="fas fa-x-ray text-4xl text-red-600 mb-3"></i>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Medical Waste Object Detection (YOLOv8)</h3>
+                        <p class="text-gray-600 mb-4">Developed and trained a YOLOv8-based deep learning model for real-time detection and classification of medical waste. Prepared and annotated datasets, fine-tuned pretrained weights, and integrated the system with Firebase for real-time monitoring.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm">YOLOv8</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Firebase</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Edge Deployment</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Results: 92% mAP@0.5 accuracy; optimized inference speed for edge devices.</p>
+                        <a href="https://github.com/Manojkumar3026/medical-waste-object-detection" target="_blank" rel="noopener noreferrer" class="inline-block bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition duration-300">View Project</a>
+                    </div>
+                </div>
+
+                <!-- Real-Time Water Quality Prediction -->
+                <div class="project-card p-6 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="mb-4">
+                        <i class="fas fa-water text-4xl text-cyan-600 mb-3"></i>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Real-Time Water Quality Prediction</h3>
+                        <p class="text-gray-600 mb-4">Built an IoT-based monitoring system and applied Python ML models for real-time water quality prediction. Integrated sensor data pipelines and automated alerts for contamination detection.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">IoT</span>
+                            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm">Python</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">ML Models</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Results: 92% prediction accuracy; reduced manual monitoring by 40% through automation.</p>
+                        <a href="https://github.com/Manojkumar3026/water-quality-prediction" target="_blank" rel="noopener noreferrer" class="inline-block bg-cyan-600 text-white px-4 py-2 rounded-lg hover:bg-cyan-700 transition duration-300">View Project</a>
+                    </div>
+                </div>
+                <!-- Book Store Application -->
+                <div class="project-card p-6 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="mb-4">
+                        <i class="fas fa-book text-4xl text-indigo-600 mb-3"></i>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Book Store Application</h3>
+                        <p class="text-gray-600 mb-4">Nov 2024 – Dec 2024 · Designed and developed a digital bookstore management system using JavaScript, React.js, HTML, and CSS. Implemented secure authentication and intuitive navigation to simplify reader-author interactions.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm">React.js</span>
+                            <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm">JavaScript</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Auth</span>
+                        </div>
+                        <a href="https://github.com/Manojkumar3026/bookstore-application" target="_blank" rel="noopener noreferrer" class="inline-block bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition duration-300">View Project</a>
+                    </div>
+                </div>
+
+                <!-- Food Rescue Management System -->
+                <div class="project-card p-6 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="mb-4">
+                        <i class="fas fa-hands-helping text-4xl text-green-600 mb-3"></i>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Food Rescue Management System</h3>
+                        <p class="text-gray-600 mb-4">Jan 2025 – Mar 2025 · Built a platform using React.js, JavaScript, HTML, CSS, and MySQL to connect hotels with NGOs for food redistribution. Implemented user registration, automated listings, and a rewards system—reducing food wastage by 25%.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">React.js</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">MySQL</span>
+                            <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">Automation</span>
+                        </div>
+                        <a href="https://github.com/Manojkumar3026/food-rescue-management" target="_blank" rel="noopener noreferrer" class="inline-block bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition duration-300">View Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">Experience</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <!-- AI Intern (Sortyx) -->
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 bg-teal-600 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-robot text-white"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-xl font-bold text-gray-800 mb-1">AI Intern</h3>
+                            <p class="text-teal-600 font-semibold mb-2">Sortyx · Aug 2025 – Sep 2025</p>
+                            <p class="text-gray-600 leading-relaxed mb-2">
+                                Trained and fine-tuned AI models while building intelligent software solutions using Cursor AI and Firebase for real-time data management. Improved model accuracy by 18%, automated data workflows, and optimized application performance.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Software Developer Intern (TechMaa) -->
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-code text-white"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-xl font-bold text-gray-800 mb-1">Software Developer Intern</h3>
+                            <p class="text-indigo-600 font-semibold mb-2">TechMaa · Jun 2025 – Aug 2025</p>
+                            <p class="text-gray-600 leading-relaxed mb-2">
+                                Contributed to full-stack web development using Java, React.js, HTML, CSS, JavaScript, and WordPress. Optimized code efficiency by 25%, streamlined workflows, and enhanced overall application performance while gaining exposure to digital marketing strategies.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Web Developer (RL Technologies) -->
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 bg-yellow-600 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-globe text-white"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-xl font-bold text-gray-800 mb-1">Web Developer</h3>
+                            <p class="text-yellow-600 font-semibold mb-2">RL Technologies · Feb 2025 – May 2025 </p>
+                            <p class="text-gray-600 leading-relaxed mb-2">Built responsive full-stack web apps; optimized frontend performance by 30%, integrated MySQL, and contributed to an internal dashboard with auth and task management.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">Education</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-gray-50 p-8 rounded-xl shadow-lg card-hover fade-in">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 bg-green-600 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-graduation-cap text-white"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-xl font-bold text-gray-800 mb-1">Bachelor of Technology in Artificial Intelligence and Data Science</h3>
+                            <p class="text-green-600 font-semibold mb-2">Adhi College of Engineering and Technology, Kancheepuram</p>
+                            <p class="text-gray-600">2021 - 2025 · CGPA: 8.4</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg card-hover fade-in mt-6">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-school text-white"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-xl font-bold text-gray-800 mb-1">HSC (Class XII)</h3>
+                            <p class="text-indigo-600 font-semibold mb-2">Ramakrishna Higher Secondary School, Thirupattur</p>
+                            <p class="text-gray-600">2021 · 84.3%</p>
+                        </div>
+                    </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards & Links (styled, placed above Contact) -->
+    <section id="awards-links" class="py-12 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8 fade-in">
+                <h2 class="text-2xl font-bold mb-2">Awards & Links</h2>
+                <div class="w-16 h-1 bg-white/80 mx-auto"></div>
+                <p class="mt-3 text-white/90 max-w-2xl mx-auto">Recognition and links to my projects and challenge profiles. Hover the cards for details.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white/10 p-6 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 hover:backdrop-blur-md">
+                    <h3 class="text-lg font-semibold mb-2">Awards & Activities</h3>
+                    <ul class="list-disc list-inside text-white/90 space-y-2">
+                        <li>TCS CodeVita Season 12 – Global Rank 6162</li>
+                        <li>Led 200+ volunteers as NSS Club Secretary; organized events and a 2-lakh palm seed plantation; awarded Best Volunteer.</li>
+                        <li>Participated in NSS Special Camp on Green Awareness at House of Kalam, Rameswaram.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white/10 p-6 rounded-xl shadow-lg transform transition duration-300 hover:scale-105 hover:backdrop-blur-md">
+                    <h3 class="text-lg font-semibold mb-3">Quick Links</h3>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:space-x-4 gap-3">
+                        <a href="https://github.com/Manojkumar3026" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 px-4 py-2 rounded-md">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://leetcode.com/u/manojkumar3026" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 px-4 py-2 rounded-md">
+                            <i class="fas fa-code"></i>
+                            <span>LeetCode</span>
+                        </a>
+                        <a href="mailto:manojkumartpt15@gmail.com" class="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 px-4 py-2 rounded-md">
+                            <i class="fas fa-envelope"></i>
+                            <span>Email</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 geometric-bg text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4">Get In Touch</h2>
+                <div class="w-20 h-1 bg-white mx-auto mb-6"></div>
+                <p class="text-xl text-blue-100 max-w-2xl mx-auto">
+                    Ready to bring your ideas to life? Let's collaborate and create something amazing together!
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center fade-in">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-phone text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Phone</h3>
+                    <p class="text-blue-100">+91 90803 20311</p>
+                </div>
+
+                <div class="text-center fade-in">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-envelope text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Email</h3>
+                    <a href="mailto:manojkumartpt15@gmail.com" class="text-blue-100 hover:text-white transition duration-300">manojkumartpt15@gmail.com</a>
+                </div>
+
+                <div class="text-center fade-in">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fab fa-linkedin text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">LinkedIn</h3>
+                    <a href="https://www.linkedin.com/in/manojkumar1215" target="_blank" rel="noopener noreferrer" class="text-blue-100 hover:text-white transition duration-300">
+                        linkedin.com/in/manojkumar1215
+                    </a>
+                </div>
+
+                <div class="text-center fade-in">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fab fa-github text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">GitHub</h3>
+                    <a href="https://github.com/Manojkumar3026" target="_blank" rel="noopener noreferrer" class="text-blue-100 hover:text-white transition duration-300">
+                        github.com/Manojkumar3026
+                    </a>
+                </div>
+
+                <!-- Address removed as requested -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <p class="text-gray-400 mb-4">
+                    © 2024 Manoj Kumar. Built with passion and modern web technologies.
+                </p>
+                <div class="flex justify-center space-x-6">
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Typewriter effect for role
+        const roleText = document.getElementById('role-text');
+        const roles = ['Software Developer', 'AI Enthusiast', 'Problem Solver', 'Tech Innovator'];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        
+        function typeRole() {
+            const currentRole = roles[roleIndex];
+            
+            if (isDeleting) {
+                roleText.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                roleText.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            let typeSpeed = isDeleting ? 50 : 100;
+            
+            if (!isDeleting && charIndex === currentRole.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                typeSpeed = 500;
+            }
+            
+            setTimeout(typeRole, typeSpeed);
+        }
+        
+        // Start typewriter effect
+        setTimeout(typeRole, 1000);
+        
+        // Smooth scroll function
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+        
+        // Download resume function (kept for JS fallback if needed)
+        function downloadResume() {
+            // JS fallback: navigate to the CV path so browsers that honor download attribute on anchors still work
+            window.location.href = 'cv/Manoj_Kumar_resume.pdf';
+        }
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            console.log('Mobile menu toggled');
+        }
+        
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98a333c23088935f',t:'MTc1OTczMzE5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
